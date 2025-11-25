@@ -29,7 +29,6 @@ Web calculator prank yang membuat user berpikir harus membayar untuk melihat has
 
 Ini adalah prank calculator - tidak ada payment yang benar-benar terjadi! Semua hanya simulasi untuk prank. 😄
 
-## Lokasi File
 
-Semua file ada di folder: `C:\Users\Acer\prank-calculator\`
+
 
