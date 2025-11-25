@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Calculator</h1>
+        
+        <div class="calculator">
+            <div class="display" id="display">0</div>
+            
+            <div class="buttons">
+                <button class="btn function" onclick="clearDisplay()">C</button>
+                <button class="btn function" onclick="appendToDisplay('%')">%</button>
+                <button class="btn function" onclick="backspace()">←</button>
+                <button class="btn operator" onclick="setOperation('+')">+</button>
+                
+                <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                <button class="btn operator" onclick="setOperation('×')">×</button>
+                
+                <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                <button class="btn operator" onclick="setOperation('-')">-</button>
+                
+                <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                <button class="btn number" onclick="appendToDisplay('3')">3</button>
+                <button class="btn operator" onclick="setOperation('/')">/</button>
+                
+                <button class="btn number zero" onclick="appendToDisplay('0')">0</button>
+                <button class="btn number" onclick="appendToDisplay('.')">.</button>
+                <button class="btn operator equals" onclick="calculate()">=</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Plan Popup -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Unlock Results</h2>
+            <p class="modal-subtitle">Choose your plan to see the calculation result</p>
+            
+            <div class="payment-method">
+                <h3>Payment Method</h3>
+                <div class="payment-option">
+                    <input type="radio" id="visa" name="payment" value="visa" checked>
+                    <label for="visa">
+                        <span class="card-icon">💳</span>
+                        <div>
+                            <div>Visa ending in 4242</div>
+                            <div class="expires">Expires 12/25</div>
+                        </div>
+                    </label>
+                    <span class="default-badge">Default</span>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="gopay" name="payment" value="gopay">
+                    <label for="gopay">
+                        <span class="card-icon">📱</span>
+                        <div>
+                            <div>GoPay</div>
+                            <div class="expires">085350607184</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="plans">
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>One-time Payment</h3>
+                        <p>Pay once, use forever</p>
+                    </div>
+                    <div class="plan-price">$299</div>
+                    <button class="plan-btn" onclick="selectPlan('one-time')">Choose Plan</button>
+                </div>
+                
+                <div class="plan-card best-value">
+                    <div class="best-badge">BEST VALUE</div>
+                    <div class="plan-header">
+                        <h3>Yearly Subscription</h3>
+                        <p>Billed at $99 per month, cancel anytime</p>
+                    </div>
+                    <div class="plan-price">$99 per month</div>
+                    <button class="plan-btn" onclick="selectPlan('yearly')">Choose Plan</button>
+                </div>
+            </div>
+            
+            <button class="close-btn" onclick="closePaymentModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Processing Payment Popup -->
+    <div class="modal" id="processingModal">
+        <div class="modal-content processing-content">
+            <div class="spinner"></div>
+            <h2 class="processing-title">Processing Payment</h2>
+            <p class="processing-subtitle">Securely processing your payment...</p>
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div class="modal" id="paymentSuccessModal">
+        <div class="modal-content success-content">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">Payment Successful!</h2>
+            <p class="success-subtitle">Your payment has been processed successfully</p>
+        </div>
+    </div>
+
+    <!-- GoPay QR Code Modal -->
+    <div class="modal" id="gopayModal">
+        <div class="modal-content gopay-content">
+            <h2 class="modal-title">Scan QR Code</h2>
+            <p class="modal-subtitle">Scan QR code dengan aplikasi Gojek untuk melakukan pembayaran</p>
+            <div class="qr-container">
+                <div id="qrcode"></div>
+            </div>
+            <div class="gopay-info">
+                <p><strong>Nomor GoPay:</strong> <span id="gopayNumber">081234567890</span></p>
+                <p class="gopay-note">Atau transfer manual ke nomor di atas</p>
+            </div>
+            <div class="gopay-actions">
+                <button class="plan-btn" onclick="confirmGopayPayment()">Saya Sudah Bayar</button>
+                <button class="close-btn" onclick="closeGopayModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Popup -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content result-content">
+            <h2 class="result-title">Your Result</h2>
+            <div class="calculation-display" id="calculationDisplay">5 × 9</div>
+            <div class="result-box" id="resultBox">45</div>
+            <p class="thank-you">Thank you for your purchase! 🐾</p>
+            <button class="calculate-again-btn" onclick="calculateAgain()">Calculate Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
